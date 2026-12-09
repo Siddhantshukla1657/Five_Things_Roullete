@@ -54,11 +54,11 @@ void main() {
       ),
     );
 
-    expect(find.text('1 of 14 rounds played'), findsOneWidget);
+    expect(find.text('1 of 16 rounds played'), findsOneWidget);
     await tester.tap(find.text('Resume game'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Ready • 14 rounds'), findsOneWidget);
+    expect(find.text('Ready • 16 rounds'), findsOneWidget);
     expect(container.read(gameControllerProvider).usedKeys.length, 1);
 
     // Play the remaining 13 rounds with reduced motion via SettingsSheet.

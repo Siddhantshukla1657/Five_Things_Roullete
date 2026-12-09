@@ -31,7 +31,8 @@ void main() {
       expect(container.read(gameControllerProvider).players.single.name, 'Aisha');
     });
 
-    test('enforces min 2 and max 12 players with unique color indices', () {
+    test('enforces min 2 and max 20 players with unique initial color indices',
+        () {
       final container = _createContainer();
       addTearDown(container.dispose);
       final controller = container.read(gameControllerProvider.notifier);
@@ -40,13 +41,13 @@ void main() {
       expect(controller.addPlayer('P1'), isNull);
       expect(container.read(gameControllerProvider).canStart, isFalse);
 
-      for (var i = 2; i <= 12; i++) {
+      for (var i = 2; i <= 20; i++) {
         expect(controller.addPlayer('P$i'), isNull);
       }
       final players = container.read(gameControllerProvider).players;
-      expect(players.length, 12);
-      expect(players.map((p) => p.colorIndex).toSet().length, 12);
-      expect(controller.addPlayer('P13'), 'Max 12 players');
+      expect(players.length, 20);
+      expect(players.take(12).map((p) => p.colorIndex).toSet().length, 12);
+      expect(controller.addPlayer('P21'), 'Max 20 players');
       expect(controller.startGame(), isTrue);
     });
 
@@ -87,8 +88,11 @@ void main() {
       controller.addPlayer('Rohan');
       expect(controller.startGame(), isTrue);
 
+      final totalRounds = container.read(gameControllerProvider).totalRounds;
+      expect(totalRounds, 16);
+
       final seenKeys = <String>{};
-      for (var i = 0; i < 14; i++) {
+      for (var i = 0; i < totalRounds; i++) {
         controller.spin();
         var state = container.read(gameControllerProvider);
         expect(state.phase, RoundPhase.spinning);
@@ -107,7 +111,7 @@ void main() {
 
       final finishedState = container.read(gameControllerProvider);
       expect(finishedState.phase, RoundPhase.finished);
-      expect(seenKeys.length, 14);
+      expect(seenKeys.length, totalRounds);
 
       controller.playAgain();
       final restarted = container.read(gameControllerProvider);

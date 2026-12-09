@@ -16,11 +16,16 @@ class Round {
   final int count;
   final String promptPhrase;
 
-  /// Canonical combination key used to guarantee no repeated rounds.
-  String get key => combinationKey(speakerId, targetId, count);
+  /// Canonical combination key: unique by (speaker, target, promptPhrase),
+  /// independent of [count].
+  String get key => combinationKey(speakerId, targetId, promptPhrase);
 
-  static String combinationKey(String speakerId, String targetId, int count) =>
-      '$speakerId|$targetId|$count';
+  static String combinationKey(
+    String speakerId,
+    String targetId,
+    String promptPhrase,
+  ) =>
+      '$speakerId|$targetId|$promptPhrase';
 
   Map<String, dynamic> toJson() => {
         'number': number,
@@ -58,5 +63,5 @@ class Round {
 
   @override
   String toString() =>
-      'Round(#$number: $speakerId -> $targetId x$count [$promptPhrase])';
+      'Round(#$number: $speakerId -> $targetId [$promptPhrase] x$count)';
 }

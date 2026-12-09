@@ -1,6 +1,7 @@
 import '../theme/app_tokens.dart';
 import 'player.dart';
 import 'round.dart';
+import 'round_prompts.dart';
 
 /// Lifecycle phase of the current game screen.
 enum RoundPhase {
@@ -30,7 +31,7 @@ class GameState {
   int get totalRounds {
     final p = players.length;
     if (p < AppConstraints.minPlayers) return 0;
-    return p * (p - 1) * AppConstraints.maxCount;
+    return p * (p - 1) * RoundPrompts.all.length;
   }
 
   int get roundsPlayed => history.length;

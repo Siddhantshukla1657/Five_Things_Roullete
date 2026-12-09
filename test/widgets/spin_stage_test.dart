@@ -61,7 +61,7 @@ int? _centeredDrumCount(WidgetTester tester) {
 }
 
 void main() {
-  for (final playerCount in [2, 12]) {
+  for (final playerCount in [2, 20]) {
     testWidgets(
       'SpinStage lands on exact engine target for $playerCount players',
       (WidgetTester tester) async {

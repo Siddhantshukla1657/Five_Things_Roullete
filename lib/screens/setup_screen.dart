@@ -193,7 +193,7 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
                             ),
                             const SizedBox(height: AppSpacing.xs),
                             const Text(
-                              'Add 2–12 players around one phone.',
+                              'Add ${AppConstraints.minPlayers}–${AppConstraints.maxPlayers} players around one phone.',
                               style: AppTypography.label,
                             ),
                           ],

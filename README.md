@@ -4,16 +4,16 @@
 
 # Five Things Roulette
 
-Five Things Roulette is a local, offline Flutter party game for 2 to 12 players gathered around one phone. Add everyone's name, spin the fairground booth reels and 1–7 count drum, and let the stage pick who speaks, who they talk about, how many things to name, and a randomized prompt phrase—without ever repeating a `(speaker, target, count)` combination in a session.
+Five Things Roulette is a local, offline Flutter party game for 2 to 20 players gathered around one phone. Add everyone's name, spin the fairground booth reels and 1–7 count drum, and let the stage pick who speaks, who they talk about, a randomized prompt phrase, and how many things to name—without ever repeating a `(speaker, target, prompt)` combination in a session.
 
 ---
 
 ## How to Play
 
-1. **Add players:** Enter 2 to 12 unique names (up to 16 characters each). Each player receives a distinct ticket color.
+1. **Add players:** Enter 2 to 20 unique names (up to 16 characters each). Each player receives a ticket color.
 2. **Spin:** Tap **Spin** to start the two counter-rotating ticket reels (`Who's talking`, `Who it's about`) and the vertical `1–7` count drum (`How many`). Tap **Stop** (or tap the stage) mid-spin to settle smoothly onto the pre-decided result.
 3. **Speak and count:** Read the result banner—for example, *"Aisha says 4 things they admire about Rohan"*—and tap the lamp dots as each item is said (long-press to undo an accidental tap).
-4. **Finish and recap:** Play through all `P × (P − 1) × 7` unique rounds or tap **End game** from the top menu to view session stats.
+4. **Finish and recap:** Play through all `P × (P − 1) × 8` unique `(speaker, target, prompt)` rounds or tap **End game** from the top menu to view session stats.
 
 ---
 
@@ -33,7 +33,7 @@ Five Things Roulette is a local, offline Flutter party game for 2 to 12 players 
 ## Implemented Features
 
 ### Core Game Engine
-- **No-repeat guarantee:** `RoundEngine` ensures `speaker != target`, a count from `1` to `7`, and zero duplicate `(speakerId, targetId, count)` combinations across an entire session (`14` rounds for 2 players up to `924` rounds for 12 players).
+- **No-repeat guarantee:** `RoundEngine` ensures `speaker != target`, a random count from `1` to `7`, and zero duplicate `(speakerId, targetId, promptPhrase)` combinations across an entire session (`16` rounds for 2 players up to `3,040` rounds for 20 players).
 - **Engine-first architecture:** The pure Dart engine decides the round before animations start; reels and the count drum animate deterministically to the chosen target.
 - **Randomized prompts:** Each round draws a prompt phrase from `RoundPrompts.all` (`they like about`, `they hate about`, `they'd like to steal from`, `they admire about`, `they appreciate about`, `they envy about`, `they love about`, `that remind them of`) while avoiding back-to-back repeats.
 

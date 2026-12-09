@@ -59,7 +59,7 @@ class StorageService {
     Future<SharedPreferences> Function()? prefsFactory,
   }) : _prefsFactory = prefsFactory ?? SharedPreferences.getInstance;
 
-  static const int _schemaVersion = 1;
+  static const int _schemaVersion = 2;
   static const String activeSessionKey = 'five_things_active_session_v1';
   static const String settingsKey = 'five_things_settings_v1';
   static const String ratingsKey = 'five_things_ratings_v1';

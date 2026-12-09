@@ -15,13 +15,13 @@ List<Player> _makePlayers(int count) {
 
 void main() {
   group('RoundEngine validation', () {
-    test('rejects fewer than 2 or more than 12 players', () {
+    test('rejects fewer than 2 or more than 20 players', () {
       expect(
         () => RoundEngine(players: _makePlayers(1)),
         throwsArgumentError,
       );
       expect(
-        () => RoundEngine(players: _makePlayers(13)),
+        () => RoundEngine(players: _makePlayers(21)),
         throwsArgumentError,
       );
     });
@@ -40,13 +40,14 @@ void main() {
   });
 
   group('RoundEngine exhaustive uniqueness', () {
-    for (final playerCount in [2, 3, 5, 12]) {
+    for (final playerCount in [2, 3, 5, 12, 20]) {
       test(
-        'produces P*(P-1)*7 unique rounds with no duplicates for $playerCount players',
+        'produces P*(P-1)*prompts unique (speaker, target, prompt) rounds for $playerCount players',
         () {
           final players = _makePlayers(playerCount);
           final engine = RoundEngine(players: players, random: Random(42));
-          final expectedTotal = playerCount * (playerCount - 1) * 7;
+          final expectedTotal =
+              playerCount * (playerCount - 1) * RoundPrompts.all.length;
 
           expect(engine.totalRounds, expectedTotal);
 
@@ -58,6 +59,7 @@ void main() {
             expect(round!.number, i + 1);
             expect(round.speakerId, isNot(equals(round.targetId)));
             expect(round.count, inInclusiveRange(1, 7));
+            expect(RoundPrompts.all.contains(round.promptPhrase), isTrue);
             expect(seenKeys.add(round.key), isTrue);
           }
 
@@ -89,12 +91,13 @@ void main() {
       for (final speaker in players) {
         for (final target in players) {
           if (speaker.id == target.id) continue;
-          for (var count = 1; count <= 7; count++) {
-            preUsed.add(Round.combinationKey(speaker.id, target.id, count));
+          for (final prompt in RoundPrompts.all) {
+            preUsed.add(Round.combinationKey(speaker.id, target.id, prompt));
           }
         }
       }
-      final expectedFinalKey = Round.combinationKey('p1', 'p0', 7);
+      final expectedFinalKey =
+          Round.combinationKey('p1', 'p0', RoundPrompts.all.last);
       preUsed.remove(expectedFinalKey);
 
       final engine = RoundEngine(
@@ -107,6 +110,7 @@ void main() {
       final finalRound = engine.nextRound();
       expect(finalRound, isNotNull);
       expect(finalRound!.key, expectedFinalKey);
+      expect(finalRound.count, inInclusiveRange(1, 7));
       expect(engine.isFinished, isTrue);
     });
 
@@ -114,6 +118,7 @@ void main() {
         () {
       final players = _makePlayers(2);
       final engine = RoundEngine(players: players, random: Random(7));
+      final expectedTotal = 2 * 1 * RoundPrompts.all.length;
 
       final first = engine.nextRound()!;
       expect(engine.usedKeys.contains(first.key), isTrue);
@@ -124,12 +129,12 @@ void main() {
       expect(engine.usedKeys.contains(first.key), isFalse);
       expect(engine.history, isEmpty);
 
-      // Exhaust remaining 14 rounds; the undone key must still appear once.
+      // Exhaust all combinations; the undone key must appear once.
       final allKeys = <String>{};
       while (!engine.isFinished) {
         allKeys.add(engine.nextRound()!.key);
       }
-      expect(allKeys.length, 14);
+      expect(allKeys.length, expectedTotal);
       expect(allKeys.contains(first.key), isTrue);
     });
 

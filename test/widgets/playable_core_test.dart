@@ -51,7 +51,7 @@ void main() {
     await tester.tap(startButton);
     await tester.pumpAndSettle();
 
-    expect(find.text('Ready • 14 rounds'), findsOneWidget);
+    expect(find.text('Ready • 16 rounds'), findsOneWidget);
     expect(find.text('Spin'), findsOneWidget);
   });
 
@@ -68,13 +68,13 @@ void main() {
     await tester.tap(find.text('Start game'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Ready • 42 rounds'), findsOneWidget);
+    expect(find.text('Ready • 48 rounds'), findsOneWidget);
 
     for (var round = 1; round <= 10; round++) {
       await tester.tap(find.text('Spin'));
       await tester.pump(const Duration(milliseconds: 200));
 
-      expect(find.text('Round $round of 42'), findsOneWidget);
+      expect(find.text('Round $round of 48'), findsOneWidget);
       // Use Stop for fast round verification, then settle reveal sequence.
       await tester.tap(find.text('Stop'));
       await tester.pumpAndSettle();

@@ -65,7 +65,7 @@ abstract final class AppRadii {
 
 abstract final class AppConstraints {
   static const int minPlayers = 2;
-  static const int maxPlayers = 12;
+  static const int maxPlayers = 20;
   static const int maxNameLength = 16;
   static const int minCount = 1;
   static const int maxCount = 7;
