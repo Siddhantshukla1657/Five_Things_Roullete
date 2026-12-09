@@ -52,6 +52,7 @@ ThemeData buildAppTheme() {
           side: const BorderSide(color: AppColors.ink, width: 2.5),
         ),
         textStyle: const TextStyle(
+          fontFamily: AppTypography.bodyFamily,
           fontSize: 16,
           fontWeight: FontWeight.w700,
         ),
@@ -71,6 +72,7 @@ ThemeData buildAppTheme() {
           borderRadius: BorderRadius.circular(AppRadii.ticket),
         ),
         textStyle: const TextStyle(
+          fontFamily: AppTypography.bodyFamily,
           fontSize: 15,
           fontWeight: FontWeight.w600,
         ),

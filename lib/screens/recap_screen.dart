@@ -305,9 +305,9 @@ class _RatingRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const options = [
-      ('meh', '😐', 'Okay'),
-      ('good', '🙂', 'Fun'),
-      ('great', '🤩', 'Amazing'),
+      ('meh', Symbols.sentiment_neutral_rounded, 'Okay'),
+      ('good', Symbols.sentiment_satisfied_rounded, 'Fun'),
+      ('great', Symbols.sentiment_very_satisfied_rounded, 'Amazing'),
     ];
 
     return Column(
@@ -320,7 +320,7 @@ class _RatingRow extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            for (final (key, emoji, label) in options) ...[
+            for (final (key, iconData, label) in options) ...[
               Semantics(
                 button: true,
                 selected: selectedRating == key,
@@ -353,7 +353,15 @@ class _RatingRow extends StatelessWidget {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(emoji, style: const TextStyle(fontSize: 20)),
+                        Icon(
+                          iconData,
+                          weight: 600,
+                          size: 24,
+                          color: selectedRating == key
+                              ? AppColors.lamp
+                              : AppColors.brass,
+                        ),
+                        const SizedBox(height: 2),
                         Text(
                           label,
                           style: AppTypography.label.copyWith(
